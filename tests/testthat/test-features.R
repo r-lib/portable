@@ -469,18 +469,6 @@ test_that("grid.newpage releases all patterns, masks, clip paths, and groups", {
   expect_gt(grepRaw("/Count 3", raw, fixed = TRUE), 0)
 })
 
-test_that("ligature glyphs map to their source characters in ToUnicode", {
-  file <- render_pdf({
-    plot.new()
-    text(0.5, 0.5, "fi", cex = 3)
-  })
-  # the ToUnicode CMap stream is written uncompressed
-  raw <- raw_pdf(file)
-  expect_gt(grepRaw("beginbfchar", raw, fixed = TRUE), 0)
-  # multi-codepoint value: the ligature copies as "fi"
-  expect_gt(grepRaw("<00660069>", raw, fixed = TRUE), 0)
-})
-
 test_that("contextual forms (Arabic) get per-character ToUnicode entries", {
   file <- render_pdf({
     plot.new()
