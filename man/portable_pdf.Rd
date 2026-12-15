@@ -5,7 +5,7 @@
 \title{Create a PDF device with embedded fonts}
 \usage{
 portable_pdf(
-  file = "portable.pdf",
+  filename = "portable.pdf",
   width = 7,
   height = 7,
   scaling = 1,
@@ -18,7 +18,7 @@ portable_pdf(
 )
 }
 \arguments{
-\item{file}{Path of the file to write to. As with the ragg and svglite
+\item{filename}{Path of the file to write to. As with the ragg and svglite
 devices, the path may contain a \code{sprintf()}-style integer format such as
 \code{"\%03d"}: when it does, each page is written to its own file with the
 pattern expanded to the page number (starting at 1). Without a format,

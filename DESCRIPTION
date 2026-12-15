@@ -31,4 +31,4 @@ SystemRequirements: zlib
 URL: https://github.com/r-lib/portable
 BugReports: https://github.com/r-lib/portable/issues
 VignetteBuilder: knitr
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2

@@ -5,7 +5,7 @@
 #' ragg devices) and embeds all used fonts so the document renders the same on
 #' any machine.
 #'
-#' @param file Path of the file to write to. As with the ragg and svglite
+#' @param filename Path of the file to write to. As with the ragg and svglite
 #'   devices, the path may contain a `sprintf()`-style integer format such as
 #'   `"%03d"`: when it does, each page is written to its own file with the
 #'   pattern expanded to the page number (starting at 1). Without a format,
@@ -34,16 +34,14 @@
 #' dev.off()
 #'
 #' @export
-portable_pdf <- function(file = "portable.pdf", width = 7, height = 7,
+portable_pdf <- function(filename = "portable.pdf", width = 7, height = 7,
                          scaling = 1, pointsize = 12, family = "sans",
                          bg = "white", metadata = pdf_metadata(),
                          colormodel = c("rgb", "gray", "cmyk"),
                          compress = TRUE) {
   colormodel <- arg_match(colormodel)
-  if (!isTRUE(compress) && !identical(compress, FALSE)) {
-    cli_abort("{.arg compress} must be `TRUE` or `FALSE`.")
-  }
-  check_string(file)
+  check_bool(compress)
+  check_string(filename)
   check_number_decimal(width, min = 0, allow_infinite = FALSE)
   check_number_decimal(height, min = 0, allow_infinite = FALSE)
   check_number_decimal(scaling, min = 0, allow_infinite = FALSE)
@@ -54,7 +52,7 @@ portable_pdf <- function(file = "portable.pdf", width = 7, height = 7,
       "{.arg metadata} must be created with {.fn pdf_metadata}"
     )
   }
-  file <- path.expand(file)
+  file <- path.expand(filename)
   # A sprintf-style integer format (e.g. "%03d") switches to one file per page
   one_file_per_page <- grepl("%[-+ #0]*[0-9]*[di]", gsub("%%", "", file))
   bg_col <- grDevices::col2rgb(bg, alpha = TRUE)
